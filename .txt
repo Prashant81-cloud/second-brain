@@ -1,0 +1,14 @@
+|        Status Code        |              Meaning                          |                 When to Use                                        |
+| ------------------------- | --------------------------------------------- | ------------------------------------------------------------------ |
+| 200 OK                    | Request successful                            | Fetch profile, login success, update success                       |
+| 201 Created               | New resource created                          | User registration, creating a post, creating a ride                |
+| 204 No Content            | Success, no response body                     | Delete operations (optional)                                       |
+| 400 Bad Request           | Invalid request from client                   | Validation failed, missing fields, invalid JSON                    |
+| 401 Unauthorized          | User is not authenticated                     | Invalid/expired token, login required                              |
+| 403 Forbidden             | User is authenticated but not allowed         | Normal user accessing admin route                                  |
+| 404 Not Found             | Resource doesn't exist                        | User, post, ride, etc. not found                                   |
+| 409 Conflict              | Resource already exists                       | Email already registered, username already taken                   |
+| 422 Unprocessable Entity  | Request format is correct but data is invalid | Sometimes used for validation errors (many people use 400 instead) |
+| 500 Internal Server Error | Something broke on the server                 | Database crash, unexpected exception                               |
+
+
