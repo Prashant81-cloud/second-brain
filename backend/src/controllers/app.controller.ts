@@ -1,6 +1,6 @@
 import type { Request, Response } from "express";
 import z from "zod";
-import { createContent, createLink, createTitle, updateTitle } from "../services/app.service.js";
+import { createContent, createLink, createTitle, getAvailableCopiedTitle, updateTitle } from "../services/app.service.js";
 import titleModel from "../models/title.model.js";
 import { contentModel } from "../models/content.model.js";
 import mongoose from "mongoose";
@@ -524,7 +524,7 @@ const session = await mongoose.startSession();
 try {
 
     session.startTransaction()
-    const copiedTitle = `${title}-${hashTitleId}`;
+    const copiedTitle = await getAvailableCopiedTitle({title, userId, session});
 
 const titleDoc = await createTitle({input:copiedTitle, userId:userId, session});
 

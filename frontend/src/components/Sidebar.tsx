@@ -217,7 +217,7 @@ return(
     
     to={to}
     className={({ isActive }) => 
-      `flex items-center gap-3 justify-between px-4 py-3 rounded-xl transition-all duration-200 ${
+      `flex min-w-0 items-center gap-3 justify-between px-4 py-3 rounded-xl transition-all duration-200 ${
         isActive 
           ? 'bg-blue-50 text-blue-700 font-semibold' 
           : 'text-blue-500 hover:bg-gray-50 hover:text-blue-900'
@@ -227,13 +227,13 @@ return(
 
       {({ isActive }) => (
       <>
-<div className='flex gap-3'>
-          <span className=" ">{startIcon}</span>
-    <span className="text-sm">{label}</span>
+<div className='flex min-w-0 flex-1 items-center gap-3'>
+          <span className="shrink-0">{startIcon}</span>
+    <span className="truncate text-sm" title={label}>{label}</span>
 </div>
 
-<div className=' justify-end flex gap-2'>
-        <button   onClick={(e) => {
+<div className='flex shrink-0 justify-end gap-2'>
+        <button className="h-5 w-5 hover:cursor-pointer" aria-label={`Edit ${label}`} onClick={(e) => {
     e.preventDefault(); // NavLink ko navigate karne se roke
     showEdit();
   }}>
@@ -243,7 +243,7 @@ return(
       <button onClick={(e) => {
     e.preventDefault(); // NavLink ko navigate karne se roke
     showDelete();
-  }} className=' hover:cursor-pointer'>
+  }} className='h-5 w-5 hover:cursor-pointer' aria-label={`Delete ${label}`}>
       {isActive ? endIcon2 : ''}
     </button>
 

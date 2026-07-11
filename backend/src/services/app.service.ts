@@ -27,6 +27,27 @@ export const createTitle = async ({input, userId, session}:{input:string, userId
 
 }
 
+export const getAvailableCopiedTitle = async ({
+    title,
+    userId,
+    session
+}: {
+    title: string;
+    userId: Types.ObjectId;
+    session?: ClientSession;
+}) => {
+    const baseTitle = `Copy of ${title}`;
+    let candidateTitle = baseTitle;
+    let copyNumber = 2;
+
+    while(await titleModel.findOne({title: candidateTitle, userId}).session(session as ClientSession)){
+        candidateTitle = `${baseTitle} (${copyNumber})`;
+        copyNumber += 1;
+    }
+
+    return candidateTitle;
+}
+
 interface Content{
     link:string,
     type:string,
