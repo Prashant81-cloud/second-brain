@@ -1,8 +1,7 @@
-import axios from 'axios'
+import api from '../utils/api'
 import  { useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { APP_BACKEND_URL } from '../config'
-import Card from '../components/Card'
 import LinkCard from '../components/LinkCard'
 
 
@@ -24,7 +23,7 @@ const {hashTitleId} = useParams<{hashTitleId:string}>();
 async function getContent(){
 
   try {
-  const res = await axios.get(`${APP_BACKEND_URL}/${title}/${hashTitleId}/getLinkContent`)
+  const res = await api.get(`${APP_BACKEND_URL}/${title}/${hashTitleId}/getLinkContent`)
   console.log(res.data)
     if(res.status === 200){
         setContent(res.data.contentArray);

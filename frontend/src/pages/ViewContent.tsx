@@ -1,4 +1,4 @@
-import axios from 'axios'
+import api from '../utils/api'
 import  { useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { APP_BACKEND_URL } from '../config'
@@ -22,7 +22,7 @@ const {title} = useParams<{title:string}>();
 async function getContent(){
 
   try {
-  const res = await axios.get(`${APP_BACKEND_URL}/${title}/getContent`,{
+  const res = await api.get(`${APP_BACKEND_URL}/${title}/getContent`,{
       headers:{Authorization:`Bearer ${localStorage.getItem("token")}`}
     })
     setContent(res.data.contentArray);

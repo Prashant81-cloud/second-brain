@@ -7,7 +7,7 @@ import {
 import { UserDataContext } from '../context/UserContext';
 import Button from '../components/Button';
 import { BACKEND_URL } from '../config';
-import axios from 'axios';
+import api from '../utils/api';
 import { useNavigate } from 'react-router-dom';
 
 
@@ -36,7 +36,7 @@ const ProfileCard = () => {
       return;
     }
 try {
-  const res = await axios.post(logOutUrl,{},{
+  const res = await api.post(logOutUrl,{},{
     headers:{
       Authorization:`Bearer ${token}`
     }
@@ -64,16 +64,16 @@ try {
       <div className="flex items-center gap-4 mb-6">
         {/* Avatar Placeholder */}
         <div className="w-16 h-16 rounded-full bg-gray-300 flex items-center justify-center overflow-hidden shrink-0">
-          <User className="w-10 h-10 text-white translate-y-2" fill="currentColor" />
+          <User className="w-10 h-10 text-white tranblue-y-2" fill="currentColor" />
         </div>
         <div className="flex flex-col">
           <h2 className="text-xl font-bold text-gray-900 tracking-tight">{user?.fullname?.firstname}
             <span className='ml-1'>{user?.fullname?.lastname}</span>
           </h2>
-          <p className="text-indigo-700 text-sm font-medium leading-tight mt-1">
+          <p className="text-blue-700 text-sm font-medium leading-tight mt-1">
             {user?.username}
           </p>
-          <p className="text-indigo-700 text-sm font-medium leading-tight mt-1">
+          <p className="text-blue-700 text-sm font-medium leading-tight mt-1">
             {user?.email}
           </p>
         </div>

@@ -1,7 +1,7 @@
 import { AlertTriangle, X } from 'lucide-react';
 import { useParams } from 'react-router-dom';
 import Label from './Label';
-import axios from 'axios';
+import api from '../utils/api';
 import { APP_BACKEND_URL } from '../config';
 
 
@@ -18,7 +18,7 @@ const DeleteTitle = ({  showDelete }: EditTitleProps) => {
 const deleteFolder= async () => {
 
 try {
-    const res = await axios.delete(`${APP_BACKEND_URL}/${title}/deleteTitle`,{
+    const res = await api.delete(`${APP_BACKEND_URL}/${title}/deleteTitle`,{
         headers:{Authorization:`Bearer ${localStorage.getItem("token")}`}
     })
         console.log(res.data)

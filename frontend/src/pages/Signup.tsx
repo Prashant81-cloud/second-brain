@@ -4,7 +4,7 @@ import Input from "../components/Input";
 import Label from "../components/Label";
 import Brain from "../icos/Brain";
 import { useForm, type SubmitHandler } from "react-hook-form"
-import axios from "axios";
+import api from "../utils/api";
 import { BACKEND_URL } from "../config";
 import { Link, useNavigate } from "react-router-dom";
 
@@ -28,7 +28,7 @@ function Signup() {
     const {register,reset ,handleSubmit} = useForm<Input>()
     const onSubmit:SubmitHandler<Input> = async (data) => {
         setLoading(true);
-        await axios.post(url, {
+        await api.post(url, {
             fullname:{
                 firstname:data.firstname,
                 lastname:data.lastname
@@ -45,7 +45,7 @@ function Signup() {
                 navigate('/app/dashboard')
             }
         }).catch((error)=>{
-console.log(error.response)
+console.log(error.response.message)
 setLoading(false)
         })
     }
@@ -143,7 +143,7 @@ return (
 
             <Button
                 type="submit"
-                dynamicStyle="hover:bg-indigo-700 hover:text-gray-100 text-md px-5 py-2 bg-indigo-600 text-white"
+                dynamicStyle="hover:bg-blue-700 hover:text-gray-100 text-md px-5 py-2 bg-blue-600 text-white"
                 text="Sign Up"
                 loading={loading}
             />
@@ -151,7 +151,7 @@ return (
             <p className="text-sm text-gray-500">
                 Already have an account?{" "}
 
-<Link className="font-medium text-indigo-600 hover:underline" to="/signin">Sign in</Link>
+<Link className="font-medium text-blue-600 hover:underline" to="/signin">Sign in</Link>
 
             </p>
             </form>

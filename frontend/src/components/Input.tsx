@@ -2,7 +2,7 @@ import { forwardRef } from "react"
 
 interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {}
 
-const defaultStyles = "bg-gray-50 border border-gray-300 text-gray-900 rounded-lg focus:ring-indigo-600 focus:border-indigo-600 block w-full p-2.5" 
+const defaultStyles = "bg-gray-50 border border-gray-300 text-gray-900 rounded-lg focus:ring-blue-600 focus:border-blue-600 block w-full p-2.5" 
 
 const Input = forwardRef<HTMLInputElement, InputProps>(({className, ...props}, ref) => {
   return(
@@ -22,7 +22,7 @@ export default Input
 // reference?:any
 // }
 
-// const defaultStyles = "bg-gray-50 border border-gray-300 text-gray-900 rounded-lg focus:ring-indigo-600 focus:border-indigo-600 block w-full p-2.5" 
+// const defaultStyles = "bg-gray-50 border border-gray-300 text-gray-900 rounded-lg focus:ring-blue-600 focus:border-blue-600 block w-full p-2.5" 
 
 // function Input(props:InputProps) {
 //   return (

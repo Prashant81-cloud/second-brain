@@ -1,4 +1,4 @@
-import axios from 'axios';
+import api from '../utils/api';
 import { FileText, Image as ImageIcon, Video, Music, ExternalLink, Link2, Trash, SquarePen } from 'lucide-react';
 import { APP_BACKEND_URL } from '../config';
 import {  useParams } from 'react-router-dom';
@@ -19,10 +19,10 @@ const Card = ({
   
   const getIcon = (type: string) => {
     switch (type) {
-      case "image": return <ImageIcon className="w-6 h-6 text-indigo-700" />;
-      case "video": return <Video className="w-6 h-6 text-indigo-700" />;
-      case "audio": return <Music className="w-6 h-6 text-indigo-700" />;
-      default: return <FileText className="w-6 h-6 text-indigo-700" />;
+      case "image": return <ImageIcon className="w-6 h-6 text-blue-700" />;
+      case "video": return <Video className="w-6 h-6 text-blue-700" />;
+      case "audio": return <Music className="w-6 h-6 text-blue-700" />;
+      default: return <FileText className="w-6 h-6 text-blue-700" />;
     }
   };
 
@@ -33,7 +33,7 @@ const Card = ({
 
 try {
 
-  const res = await axios.delete(`${APP_BACKEND_URL}/${title}/deleteContent`, {
+  const res = await api.delete(`${APP_BACKEND_URL}/${title}/deleteContent`, {
 headers:{
   Authorization:`Bearer ${localStorage.getItem("token")}`
 },
@@ -54,7 +54,7 @@ data:{
 
   return (
 
-    <div className="flex flex-col h-full w-full max-w-80 p-6 bg-white border border-neutral-100 rounded-3xl shadow-sm hover:shadow-lg transition-all duration-300 ease-out border-b-4 border-b-neutral-100 hover:border-b-indigo-500">
+    <div className="flex flex-col h-full w-full max-w-80 p-6 bg-white border border-neutral-100 rounded-3xl shadow-sm hover:shadow-lg transition-all duration-300 ease-out border-b-4 border-b-neutral-100 hover:border-b-blue-500">
       
 
       <div className="flex-grow">
@@ -64,11 +64,11 @@ data:{
             {getIcon(type)}
           </div>
 <div className='flex gap-3'>
-          <button className=" py-2 text-[11px] font-bold uppercase tracking-wider text-indigo-600  rounded-full cursor-pointer">
-            <SquarePen className='w-6 h-5 text-indigo-700'/>
+          <button className=" py-2 text-[11px] font-bold uppercase tracking-wider text-blue-600  rounded-full cursor-pointer">
+            <SquarePen className='w-6 h-5 text-blue-700'/>
           </button>
-            <button onClick={deleteContent} className=" py-2 text-[11px] font-bold uppercase tracking-wider text-indigo-600  rounded-full cursor-pointer">
-            <Trash className='w-6 h-5 text-indigo-700'/>
+            <button onClick={deleteContent} className=" py-2 text-[11px] font-bold uppercase tracking-wider text-blue-600  rounded-full cursor-pointer">
+            <Trash className='w-6 h-5 text-blue-700'/>
           </button>
 
 </div>
@@ -102,7 +102,7 @@ data:{
         href={link} 
         target="_blank" 
         rel="noopener noreferrer"
-        className="mt-auto flex items-center justify-center gap-2 w-full py-3 bg-indigo-600 text-white text-sm font-semibold rounded-2xl hover:bg-indigo-700 transition-all duration-200"
+        className="mt-auto flex items-center justify-center gap-2 w-full py-3 bg-blue-600 text-white text-sm font-semibold rounded-2xl hover:bg-blue-700 transition-all duration-200"
       >
         Open Resource <ExternalLink className="w-4 h-4" />
       </a>

@@ -2,7 +2,7 @@ import { AlertTriangle, X } from 'lucide-react';
 import { useParams } from 'react-router-dom';
 import Input from './Input';
 import Label from './Label';
-import axios from 'axios';
+import api from '../utils/api';
 import { APP_BACKEND_URL } from '../config';
 import { useForm, type SubmitHandler } from 'react-hook-form';
 
@@ -22,7 +22,7 @@ const EditTitle = ({  showEdit }: EditTitleProps) => {
 const updateFolder:SubmitHandler<InputProps> = async (data) => {
 
 try {
-    const res = await axios.patch(`${APP_BACKEND_URL}/${title}/updateTitle`, {
+    const res = await api.patch(`${APP_BACKEND_URL}/${title}/updateTitle`, {
         oldTitle:title,
         input:data.input
     },{headers:{Authorization:`Bearer ${localStorage.getItem("token")}`}})
@@ -56,7 +56,7 @@ onClick={showEdit}
 
         {/* Header Section */}
         <div className="flex items-start gap-4">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-indigo-50 text-indigo-500">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-50 text-blue-500">
             <AlertTriangle className="h-5 w-5" strokeWidth={2.5} />
           </div>
           
@@ -80,7 +80,7 @@ onClick={showEdit}
           </button>
           <button type='submit'
 
-            className={`rounded-lg px-5 py-2.5 text-sm font-semibold text-white transition-colors focus:outline-none bg-indigo-600  hover:bg-indigo-700 `}
+            className={`rounded-lg px-5 py-2.5 text-sm font-semibold text-white transition-colors focus:outline-none bg-blue-600  hover:bg-blue-700 `}
           >
             Edit
           </button>

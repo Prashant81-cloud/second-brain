@@ -40,7 +40,7 @@ export default function Loading() {
         strokeWidth="2" /* FIXED: 3.5 was too thick and ruined the details */
         strokeLinecap="round"
         strokeLinejoin="round"
-        className={`w-50 h-50 stroke-indigo-600 brain-wrapper`}
+        className={`w-50 h-50 stroke-blue-600 brain-wrapper`}
       >
         <path className="brain-path" d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z" />
         <path className="brain-path" d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z" />

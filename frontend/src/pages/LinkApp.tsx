@@ -1,10 +1,5 @@
 import { Outlet } from "react-router-dom";
-import Sidebar from "../components/Sidebar"; // Adjust path as needed
-import Navbar from "../components/Navbar";
-import EditTitle from "../components/EditTitle";
 import { useState } from "react";
-import DeleteTitle from "../components/DeleteTitle";
-import ShareLink from "../components/ShareLink";
 import LinkNavbar from "../components/LinkNavbar";
 import CreateLinkContent from "../components/CreateLinkContent";
 

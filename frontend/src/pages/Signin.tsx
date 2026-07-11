@@ -4,7 +4,7 @@ import Input from "../components/Input"
 import Label from "../components/Label"
 import Brain from "../icos/Brain"
 import { BACKEND_URL } from "../config"
-import axios from "axios"
+import api from "../utils/api"
 import { useState } from "react"
 import { Link, useNavigate } from "react-router-dom"
 
@@ -24,7 +24,7 @@ function Signin() {
 
     const onSubmit:SubmitHandler<Input> = async (data) => {
     setLoading(true)
-await axios.post(url, data).then((res) => {
+await api.post(url, data).then((res) => {
 
 if(res.status === 200){
 ;
@@ -73,9 +73,9 @@ return (
                     </div>
 
                 </div>
-<Button type="submit" dynamicStyle="hover:bg-indigo-700 hover:text-gray-100 text-md px-5 py-2 bg-indigo-600 text-white" text="Sign in" loading={loading} />
+<Button type="submit" dynamicStyle="hover:bg-blue-700 hover:text-gray-100 text-md px-5 py-2 bg-blue-600 text-white" text="Sign in" loading={loading} />
                 <p className="text-sm font-light text-gray-500 dark:text-gray-400">
-                    Don’t have an account yet? <Link to='/signup' className="font-medium text-indigo-600 hover:underline dark:text-indigo-500" >Signup</Link>
+                    Don’t have an account yet? <Link to='/signup' className="font-medium text-blue-600 hover:underline dark:text-blue-500" >Signup</Link>
                 </p>
             </form>
         </div>

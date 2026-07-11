@@ -12,7 +12,7 @@ import Input from '../components/Input';
 import Button from '../components/Button';
 import { useForm, type SubmitHandler  } from 'react-hook-form';
 import Brain from '../icos/Brain';
-import axios from 'axios';
+import api from '../utils/api';
 import { APP_BACKEND_URL } from '../config';
 import ProfileCard from '../pages/ProfileCard';
 import Loading from '../pages/Loading';
@@ -55,7 +55,7 @@ const Sidebar = ({ showEdit, showDelete }: SidebarProps) => {
 
     try {
 
-      const res = await axios.post(createTitleUrl, {
+      const res = await api.post(createTitleUrl, {
         input: data.title
       },{
         headers:{
@@ -82,7 +82,7 @@ const Sidebar = ({ showEdit, showDelete }: SidebarProps) => {
 
   async function getTitles() {
 try {
-  const res = await axios.get(getTitleUrl,{
+  const res = await api.get(getTitleUrl,{
   headers:{
 Authorization: `Bearer ${localStorage.getItem('token')}`
   }
@@ -125,7 +125,7 @@ if(loading) {return(<Loading/>)}
 <div>
   <div className="flex items-center gap-2 mb-5 px-2">
     <Brain size='lg' />
-    <span className="text-xl font-bold text-slate-900 tracking-tight">Second Brain</span>
+    <span className="text-xl font-bold text-blue-900 tracking-tight">Second Brain</span>
   </div>
 
   <Button onClick={showForm} text='New Folder' dynamicStyle='mb-10 py-2 bg-gray-200 hover:bg-gray-300' type='button' startIcon={<Plus size={18} />} />
@@ -149,7 +149,7 @@ to={t.title}
     {/* Form is now part of the list flow */}
     {form && (
       <form className="flex items-center gap-3 px-4 py-3" onSubmit={handleSubmit(createTitle)}>
-        <FolderClosed size={20} className="text-slate-500" /> 
+        <FolderClosed size={20} className="text-blue-500" /> 
         <Input 
           {...register("title", { required: true })} 
           autoFocus 
@@ -171,7 +171,7 @@ to={t.title}
           display: 'inline-block',
           letterSpacing: '0.5px'
         }}
-        className='bg-blue-100 hover:bg-blue-200 text-indigo-700 rounded-xl mt-auto cursor-pointer'
+        className='bg-blue-100 hover:bg-blue-200 text-blue-700 rounded-xl mt-auto cursor-pointer'
       >
         Go Plus!
       </span>
@@ -219,8 +219,8 @@ return(
     className={({ isActive }) => 
       `flex items-center gap-3 justify-between px-4 py-3 rounded-xl transition-all duration-200 ${
         isActive 
-          ? 'bg-indigo-50 text-indigo-700 font-semibold' 
-          : 'text-slate-500 hover:bg-gray-50 hover:text-slate-900'
+          ? 'bg-blue-50 text-blue-700 font-semibold' 
+          : 'text-blue-500 hover:bg-gray-50 hover:text-blue-900'
       }`
     }
   >

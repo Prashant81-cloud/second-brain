@@ -20,7 +20,7 @@ function Brain(props:SizeProps) {
       strokeWidth="3.5"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className={`${sizeVarients[props.size]} stroke-indigo-600`}
+      className={`${sizeVarients[props.size]} stroke-blue-600`}
 
     >
       <path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z" />

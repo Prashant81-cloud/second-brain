@@ -1,4 +1,4 @@
-import axios from "axios";
+import api from "../utils/api";
 import { useContext, useEffect, useState, type ReactNode } from "react";
 import { BACKEND_URL } from "../config";
 import { useNavigate } from "react-router-dom";
@@ -28,7 +28,7 @@ function UserProtectWrapper({ children }: UserProtectWrapperProps) {
 
         const fetchProfile = async () => {
             try {
-                const res = await axios.get(profileUrl, {
+                const res = await api.get(profileUrl, {
                     headers: { Authorization: `Bearer ${token}` }
                 });
                 

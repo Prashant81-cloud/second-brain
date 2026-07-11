@@ -2,7 +2,7 @@ import { useState, type Dispatch, type SetStateAction } from "react"
 import Button from "./Button"
 import { useForm ,type SubmitHandler} from "react-hook-form"
 import Input from "./Input"
-import axios from "axios"
+import api from "../utils/api"
 import { APP_BACKEND_URL } from "../config"
 
 interface UploadComponentProps{
@@ -32,7 +32,7 @@ formData.append("doc", file)
 
 try {
     setLoading(true)
-    const res = await axios.post(`${APP_BACKEND_URL}/uploadFile`,formData,{
+    const res = await api.post(`${APP_BACKEND_URL}/uploadFile`,formData,{
         headers:{
             "Content-Type": "multipart/form-data",
             "Authorization":`Bearer ${localStorage.getItem('token')}`}

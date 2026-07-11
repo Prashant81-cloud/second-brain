@@ -19,10 +19,10 @@ const LinkCard = ({
   
   const getIcon = (type: string) => {
     switch (type) {
-      case "image": return <ImageIcon className="w-6 h-6 text-indigo-700" />;
-      case "video": return <Video className="w-6 h-6 text-indigo-700" />;
-      case "audio": return <Music className="w-6 h-6 text-indigo-700" />;
-      default: return <FileText className="w-6 h-6 text-indigo-700" />;
+      case "image": return <ImageIcon className="w-6 h-6 text-blue-700" />;
+      case "video": return <Video className="w-6 h-6 text-blue-700" />;
+      case "audio": return <Music className="w-6 h-6 text-blue-700" />;
+      default: return <FileText className="w-6 h-6 text-blue-700" />;
     }
   };
 
@@ -32,7 +32,7 @@ const LinkCard = ({
 
   return (
 
-    <div className="flex flex-col h-full w-full max-w-80 p-6 bg-white border border-neutral-100 rounded-3xl shadow-sm hover:shadow-lg transition-all duration-300 ease-out border-b-4 border-b-neutral-100 hover:border-b-indigo-500">
+    <div className="flex flex-col h-full w-full max-w-80 p-6 bg-white border border-neutral-100 rounded-3xl shadow-sm hover:shadow-lg transition-all duration-300 ease-out border-b-4 border-b-neutral-100 hover:border-b-blue-500">
       
 
       <div className="flex-grow">
@@ -75,7 +75,7 @@ const LinkCard = ({
         href={link} 
         target="_blank" 
         rel="noopener noreferrer"
-        className="mt-auto flex items-center justify-center gap-2 w-full py-3 bg-indigo-600 text-white text-sm font-semibold rounded-2xl hover:bg-indigo-700 transition-all duration-200"
+        className="mt-auto flex items-center justify-center gap-2 w-full py-3 bg-blue-600 text-white text-sm font-semibold rounded-2xl hover:bg-blue-700 transition-all duration-200"
       >
         Open Resource <ExternalLink className="w-4 h-4" />
       </a>
